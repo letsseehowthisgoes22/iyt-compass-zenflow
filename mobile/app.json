@@ -1,0 +1,93 @@
+{
+  "expo": {
+    "name": "IYT Compass",
+    "slug": "iyt-compass",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "iyt-compass",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1a1a2e"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.interactiveyouthtransport.compass",
+      "infoPlist": {
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "IYT Compass needs your location to track transport progress in real-time, even when the app is in the background.",
+        "NSLocationWhenInUseUsageDescription": "IYT Compass needs your location to show your position on the map.",
+        "NSLocationAlwaysUsageDescription": "IYT Compass needs continuous location access to track transport progress reliably.",
+        "NSCameraUsageDescription": "IYT Compass needs camera access to capture documents.",
+        "UIBackgroundModes": [
+          "location",
+          "fetch",
+          "remote-notification"
+        ]
+      },
+      "config": {
+        "googleMapsApiKey": "YOUR_GOOGLE_MAPS_API_KEY"
+      }
+    },
+    "android": {
+      "package": "com.interactiveyouthtransport.compass",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1a1a2e"
+      },
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "YOUR_GOOGLE_MAPS_API_KEY"
+        }
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "IYT Compass needs your location to track transport progress in real-time.",
+          "locationAlwaysPermission": "IYT Compass needs continuous location access to track transport progress reliably.",
+          "locationWhenInUsePermission": "IYT Compass needs your location to show your position on the map.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#1a1a2e"
+        }
+      ],
+      [
+        "expo-document-picker",
+        {
+          "iCloudContainerEnvironment": "Production"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "IYT Compass needs access to your photos to attach receipt images to expenses.",
+          "cameraPermission": "IYT Compass needs camera access to capture receipt photos for expenses."
+        }
+      ]
+    ]
+  }
+}
